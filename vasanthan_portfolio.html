@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Vasanthan G K — Prosthetist & Orthotist</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --navy:#0D2137;
+    --teal:#0F8B6C;
+    --teal-light:#E1F5EE;
+    --teal-mid:#1D9E75;
+    --gold:#C9873A;
+    --gold-light:#FFF4E6;
+    --off-white:#F7F9F8;
+    --text:#1A1A2E;
+    --muted:#5A6478;
+    --border:#E0E8E4;
+    --white:#FFFFFF;
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;color:var(--text);background:var(--white);line-height:1.6}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(13,33,55,0.97);backdrop-filter:blur(12px);padding:0 2rem}
+  .nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px}
+  .nav-logo{color:#fff;font-weight:700;font-size:1.1rem;letter-spacing:0.05em;text-decoration:none}
+  .nav-logo span{color:var(--teal-mid)}
+  .nav-links{display:flex;gap:2rem;list-style:none}
+  .nav-links a{color:rgba(255,255,255,0.75);text-decoration:none;font-size:0.875rem;font-weight:500;letter-spacing:0.03em;transition:color 0.2s}
+  .nav-links a:hover{color:#fff}
+
+  /* HERO */
+  .hero{background:var(--navy);min-height:100vh;display:flex;align-items:center;padding:5rem 2rem 4rem;position:relative;overflow:hidden}
+  .hero-bg-img{position:absolute;inset:0;object-fit:cover;width:100%;height:100%;opacity:0.12;filter:grayscale(30%)}
+  .hero-bg-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,33,55,0.98) 45%,rgba(13,33,55,0.7) 100%)}
+  .hero-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 400px;gap:4rem;align-items:center;position:relative;z-index:1}
+  .hero-tag{display:inline-block;background:rgba(29,158,117,0.15);color:var(--teal-mid);font-size:0.75rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;padding:0.4rem 1rem;border-radius:2rem;margin-bottom:1.5rem;border:1px solid rgba(29,158,117,0.3)}
+  .hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:700;color:#fff;line-height:1.1;margin-bottom:0.5rem}
+  .hero h1 em{font-style:italic;color:var(--teal-mid)}
+  .hero-role{font-size:1.1rem;color:rgba(255,255,255,0.6);margin-bottom:1.5rem;font-weight:300;letter-spacing:0.05em}
+  .hero-desc{font-size:1rem;color:rgba(255,255,255,0.7);line-height:1.8;max-width:500px;margin-bottom:2.5rem}
+  .hero-ctas{display:flex;gap:1rem;flex-wrap:wrap}
+  .btn-primary{background:var(--teal-mid);color:#fff;padding:0.75rem 2rem;border-radius:0.375rem;text-decoration:none;font-weight:600;font-size:0.875rem;letter-spacing:0.03em;transition:background 0.2s;border:none;cursor:pointer;display:inline-block}
+  .btn-primary:hover{background:#0F8B6C}
+  .btn-outline{border:1.5px solid rgba(255,255,255,0.3);color:rgba(255,255,255,0.85);padding:0.75rem 2rem;border-radius:0.375rem;text-decoration:none;font-weight:500;font-size:0.875rem;letter-spacing:0.03em;transition:all 0.2s;display:inline-block}
+  .btn-outline:hover{border-color:rgba(255,255,255,0.7);color:#fff}
+
+  /* HERO IMAGE CARD */
+  .hero-img-card{position:relative}
+  .hero-img-wrap{border-radius:1.5rem;overflow:hidden;border:3px solid rgba(29,158,117,0.3);box-shadow:0 24px 60px rgba(0,0,0,0.4)}
+  .hero-img-wrap img{width:100%;height:420px;object-fit:cover;display:block}
+  .hero-stat-strip{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-top:1rem}
+  .hero-stat{background:rgba(255,255,255,0.05);border-radius:0.75rem;padding:0.875rem;border:1px solid rgba(255,255,255,0.1);text-align:center}
+  .hero-stat-val{font-size:1.4rem;font-weight:700;color:#fff;line-height:1}
+  .hero-stat-lbl{font-size:0.68rem;color:rgba(255,255,255,0.45);text-transform:uppercase;letter-spacing:0.08em;margin-top:0.3rem}
+  .rci-float{position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);background:rgba(13,33,55,0.95);border:1px solid rgba(29,158,117,0.4);border-radius:0.75rem;padding:0.6rem 1.25rem;display:flex;align-items:center;gap:0.6rem;white-space:nowrap;backdrop-filter:blur(8px)}
+  .rci-dot{width:8px;height:8px;border-radius:50%;background:var(--teal-mid);flex-shrink:0;animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+  .rci-text{font-size:0.75rem;color:rgba(255,255,255,0.85);font-weight:600}
+  .rci-text span{color:var(--teal-mid)}
+
+  /* SECTIONS */
+  section{padding:5rem 2rem}
+  .container{max-width:1100px;margin:0 auto}
+  .section-eyebrow{font-size:0.72rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--teal-mid);margin-bottom:0.75rem}
+  .section-title{font-family:'Playfair Display',serif;font-size:clamp(1.75rem,3vw,2.5rem);font-weight:700;color:var(--navy);line-height:1.2;margin-bottom:1rem}
+  .section-desc{color:var(--muted);font-size:1rem;max-width:560px;line-height:1.75}
+  .divider{width:48px;height:3px;background:var(--teal-mid);border-radius:2px;margin:1.25rem 0}
+
+  /* WHAT I DO – image gallery strip */
+  .whatido{background:var(--navy);padding:4rem 2rem}
+  .whatido .section-title{color:#fff}
+  .whatido .section-eyebrow{color:var(--teal-mid)}
+  .whatido .divider{background:var(--teal-mid)}
+  .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2.5rem}
+  .gallery-item{border-radius:1rem;overflow:hidden;position:relative;cursor:default}
+  .gallery-item img{width:100%;height:240px;object-fit:cover;display:block;transition:transform 0.4s}
+  .gallery-item:hover img{transform:scale(1.05)}
+  .gallery-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,33,55,0.9) 0%,transparent 55%);display:flex;align-items:flex-end;padding:1.25rem}
+  .gallery-label{color:#fff;font-weight:700;font-size:0.95rem;line-height:1.3}
+  .gallery-sub{font-size:0.75rem;color:rgba(255,255,255,0.6);margin-top:0.2rem}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;margin-top:3rem}
+  .about-photo{border-radius:1.25rem;overflow:hidden;border:3px solid var(--border);box-shadow:0 12px 40px rgba(0,0,0,0.08)}
+  .about-photo img{width:100%;height:360px;object-fit:cover;display:block}
+  .about-photo-caption{background:var(--off-white);padding:1rem 1.25rem;border-top:1px solid var(--border)}
+  .about-photo-caption strong{display:block;font-size:0.95rem;color:var(--navy)}
+  .about-photo-caption span{font-size:0.8rem;color:var(--muted)}
+  .about-info-list{display:flex;flex-direction:column;gap:0.875rem;margin-top:1.5rem}
+  .info-row{display:flex;gap:1rem;align-items:flex-start;padding:0.75rem 1rem;background:var(--off-white);border-radius:0.625rem;border-left:3px solid var(--teal-mid)}
+  .info-row-label{font-size:0.72rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;white-space:nowrap;min-width:70px}
+  .info-row-val{font-size:0.875rem;color:var(--text);font-weight:500}
+
+  /* SKILLS */
+  .skills-section{background:var(--off-white)}
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.25rem;margin-top:3rem}
+  .skill-card{background:var(--white);border-radius:1rem;padding:1.5rem;border:1px solid var(--border);transition:transform 0.2s,box-shadow 0.2s;position:relative;overflow:hidden}
+  .skill-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--teal-mid)}
+  .skill-card:hover{transform:translateY(-4px);box-shadow:0 8px 30px rgba(15,139,108,0.12)}
+  .skill-icon{font-size:1.5rem;margin-bottom:0.75rem}
+  .skill-name{font-weight:600;font-size:0.95rem;color:var(--navy)}
+  .skill-bar{height:4px;background:var(--border);border-radius:2px;margin-top:0.75rem;overflow:hidden}
+  .skill-bar-fill{height:100%;background:var(--teal-mid);border-radius:2px;width:0;transition:width 1.2s ease}
+
+  /* EXPERIENCE */
+  .exp-section-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;margin-top:2.5rem}
+  .exp-card{background:var(--white);border:1px solid var(--border);border-radius:1.25rem;padding:2rem;position:relative;overflow:hidden}
+  .exp-card::after{content:'';position:absolute;top:0;right:0;width:120px;height:120px;background:var(--teal-light);border-radius:50%;transform:translate(40%,-40%)}
+  .exp-header{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem;position:relative;z-index:1}
+  .exp-role{font-size:1.1rem;font-weight:700;color:var(--navy)}
+  .exp-company{font-size:0.9rem;color:var(--teal-mid);font-weight:600;margin-top:0.25rem}
+  .exp-date{background:var(--teal-light);color:var(--teal);font-size:0.78rem;font-weight:600;padding:0.3rem 0.75rem;border-radius:2rem;white-space:nowrap}
+  .exp-tags{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1.5rem}
+  .tag{background:var(--off-white);color:var(--muted);font-size:0.72rem;font-weight:600;padding:0.3rem 0.75rem;border-radius:2rem;border:1px solid var(--border)}
+  .exp-img{border-radius:1rem;overflow:hidden;border:1px solid var(--border)}
+  .exp-img img{width:100%;height:280px;object-fit:cover;display:block}
+  .exp-img-caption{background:var(--off-white);padding:0.875rem 1rem;font-size:0.8rem;color:var(--muted);font-style:italic}
+
+  /* EDUCATION */
+  .edu-section{background:var(--navy)}
+  .edu-section .section-title{color:#fff}
+  .edu-section .section-eyebrow{color:var(--teal-mid)}
+  .edu-section .divider{background:var(--teal-mid)}
+  .edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:3rem}
+  .edu-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:1.25rem;padding:1.75rem;transition:background 0.2s,border 0.2s}
+  .edu-card:hover{background:rgba(29,158,117,0.1);border-color:rgba(29,158,117,0.3)}
+  .edu-level{font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--teal-mid);margin-bottom:0.75rem}
+  .edu-degree{font-size:1rem;font-weight:700;color:#fff;margin-bottom:0.4rem;line-height:1.3}
+  .edu-inst{font-size:0.875rem;color:rgba(255,255,255,0.55);margin-bottom:0.5rem}
+  .edu-year{font-size:0.8rem;color:rgba(255,255,255,0.4)}
+  .edu-pct{display:inline-block;background:rgba(29,158,117,0.15);color:var(--teal-mid);font-size:0.75rem;font-weight:700;padding:0.25rem 0.6rem;border-radius:0.375rem;margin-top:0.75rem;border:1px solid rgba(29,158,117,0.25)}
+
+  /* CERTIFICATIONS */
+  .cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;margin-top:3rem}
+  .cert-card{border:1px solid var(--border);border-radius:1.25rem;padding:1.75rem;display:flex;gap:1.25rem;align-items:flex-start;background:var(--white);transition:border-color 0.2s,transform 0.2s}
+  .cert-card:hover{border-color:var(--teal-mid);transform:translateY(-2px)}
+  .cert-icon-wrap{width:52px;height:52px;border-radius:0.875rem;background:var(--teal-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.4rem}
+  .cert-title{font-size:0.95rem;font-weight:700;color:var(--navy);margin-bottom:0.25rem;line-height:1.35}
+  .cert-org{font-size:0.8rem;color:var(--muted)}
+  .cert-date{font-size:0.75rem;color:var(--teal-mid);font-weight:600;margin-top:0.4rem}
+
+  /* LANGUAGES */
+  .lang-grid{display:flex;gap:1rem;flex-wrap:wrap;margin-top:0.75rem}
+  .lang-pill{padding:0.5rem 1.25rem;border-radius:2rem;font-size:0.85rem;font-weight:600;border:1.5px solid}
+  .lang-fluent{background:var(--teal-light);color:var(--teal);border-color:rgba(15,139,108,0.3)}
+  .lang-inter{background:#FFF4E6;color:#8A5D1E;border-color:rgba(201,135,58,0.3)}
+
+  /* CONTACT */
+  .contact-section{background:var(--navy);text-align:center;position:relative;overflow:hidden}
+  .contact-bg{position:absolute;inset:0;object-fit:cover;width:100%;height:100%;opacity:0.07;filter:grayscale(50%)}
+  .contact-overlay{position:absolute;inset:0;background:rgba(13,33,55,0.92)}
+  .contact-inner{position:relative;z-index:1}
+  .contact-section .section-title{color:#fff}
+  .contact-section .section-eyebrow{color:var(--teal-mid)}
+  .contact-section .divider{margin:1.25rem auto}
+  .contact-section .section-desc{color:rgba(255,255,255,0.6);margin:0 auto 3rem}
+  .contact-links{display:flex;justify-content:center;flex-wrap:wrap;gap:1rem}
+  .contact-link{display:flex;align-items:center;gap:0.625rem;padding:0.875rem 1.5rem;border-radius:0.625rem;text-decoration:none;font-size:0.9rem;font-weight:600;transition:all 0.2s}
+  .contact-link-phone{background:rgba(29,158,117,0.1);border:1px solid rgba(29,158,117,0.3);color:var(--teal-mid)}
+  .contact-link-phone:hover{background:rgba(29,158,117,0.2)}
+  .contact-link-email{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.85)}
+  .contact-link-email:hover{background:rgba(255,255,255,0.12)}
+  .contact-link-li{background:rgba(10,102,194,0.1);border:1px solid rgba(10,102,194,0.25);color:#5AA3DB}
+  .contact-link-li:hover{background:rgba(10,102,194,0.18)}
+
+  /* FOOTER */
+  footer{background:#061420;text-align:center;padding:1.5rem;font-size:0.8rem;color:rgba(255,255,255,0.3)}
+
+  /* SCROLL REVEAL */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity 0.65s ease,transform 0.65s ease}
+  .reveal.visible{opacity:1;transform:none}
+
+  @media(max-width:768px){
+    .hero-inner{grid-template-columns:1fr;gap:2.5rem}
+    .hero-img-card{display:none}
+    .about-grid{grid-template-columns:1fr}
+    .exp-section-grid{grid-template-columns:1fr}
+    .gallery-grid{grid-template-columns:1fr}
+    .nav-links{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">V<span>G</span>K</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#whatido">Expertise</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <img class="hero-bg-img" src="https://www.hdtglobal.com/wp-content/uploads/2014/03/Product_robotics_prostheticarm-1220x540.jpg" alt="" aria-hidden="true" onerror="this.style.display='none'"/>
+  <div class="hero-bg-overlay"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-tag">✦ Available for Opportunities</div>
+      <h1>Vasanthan G K<br><em>Restoring Motion,</em><br>Rebuilding Lives.</h1>
+    
+      <p class="hero-desc">A patient-centered clinician with expertise in assessment, fabrication, and fitting of prosthetic and orthotic devices. Dedicated to improving mobility and quality of life through evidence-based rehabilitation.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn-primary">Get in Touch</a>
+        <a href="#whatido" class="btn-outline">View My Work</a>
+      </div>
+    </div>
+    <div class="hero-img-card">
+      <div class="hero-img-wrap">
+        <img src="https://www.hdtglobal.com/wp-content/uploads/2014/03/Product_robotics_prostheticarm-1220x540.jpg"
+             alt="Lower limb prosthetics — clinical fitting"
+             onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Pair_of_custom_made_AFO_braces_in_zebra_print.jpg/500px-Pair_of_custom_made_AFO_braces_in_zebra_print.jpg'"/>
+      </div>
+      <div class="hero-stat-strip">
+        <div class="hero-stat"><div class="hero-stat-val">2+</div><div class="hero-stat-lbl">Years Training</div></div>
+        <div class="hero-stat"><div class="hero-stat-val">3</div><div class="hero-stat-lbl">Certifications</div></div>
+        <div class="hero-stat"><div class="hero-stat-val">90.9%</div><div class="hero-stat-lbl">Higher Sec.</div></div>
+        <div class="hero-stat"><div class="hero-stat-val">3</div><div class="hero-stat-lbl">Languages</div></div>
+      </div>
+      <div class="rci-float">
+        <div class="rci-dot"></div>
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT I DO -->
+<section class="whatido" id="whatido">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-eyebrow">Clinical Expertise</p>
+      <h2 class="section-title">What I Do</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="gallery-item">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRO4NKKnLUTzPWsQ0ImCCWodLahE2dLILoo9g&s"
+             alt="Prosthetic device fitting"
+             onerror="this.src='https://westcoastbraceandlimb.com/wp-content/uploads/2022/01/orthotics.jpg'"/>
+        <div class="gallery-overlay">
+          <div>
+            <div class="gallery-label">Prosthetics</div>
+            <div class="gallery-sub">Assessment · Fabrication · Fitting</div>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRO4NKKnLUTzPWsQ0ImCCWodLahE2dLILoo9g&s"
+             alt="Orthotic brace clinical"
+             onerror="this.src='https://mutualorthopedics.com/wp-content/uploads/2022/05/custom-orthotics.jpg'"/>
+        <div class="gallery-overlay">
+          <div>
+            <div class="gallery-label">Orthotics</div>
+            <div class="gallery-sub">Custom Braces · AFO · KAFO Devices</div>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYWqVgOmNhF1ZmxlIqx6bclxvu02hYB73ANA&s"
+             alt="Wheelchair and assistive technology"
+             onerror="this.src='https://pmrknowledgenow.org/wp-content/uploads/2021/06/lower-limb-prosthetics.jpg'"/>
+        <div class="gallery-overlay">
+          <div>
+            <div class="gallery-label">Assistive Technology</div>
+            <div class="gallery-sub">Wheelchair Service · WHO Certified</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-eyebrow">Who I Am</p>
+      <h2 class="section-title">About Me</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="about-grid">
+      <div class="reveal">
+        <div class="about-photo">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiEI39n4y7EpPXguZBHXAd4R_VU1iW_AA4eg&s"
+               alt="Prosthetist working with patient"
+               onerror="this.src='https://mutualorthopedics.com/wp-content/uploads/2022/05/custom-orthotics.jpg'"/>
+          <div class="about-photo-caption">
+            <strong>Vasanthan G K</strong>
+            <span>Prosthetist &amp; Orthotist · Namakkal, Tamil Nadu</span>
+          </div>
+        </div>
+        <div style="margin-top:2rem">
+          <p class="section-eyebrow">Areas of Interest</p>
+          <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:0.75rem">
+            <span class="tag" style="background:var(--teal-light);color:var(--teal);border-color:rgba(15,139,108,0.2)">🏥 Clinical Service</span>
+            <span class="tag" style="background:var(--gold-light);color:var(--gold);border-color:rgba(201,135,58,0.2)">📈 Marketing</span>
+            <span class="tag" style="background:#EEF0FF;color:#5040B0;border-color:rgba(80,64,176,0.2)">🔬 Research</span>
+          </div>
+        </div>
+        <div style="margin-top:1.75rem">
+          <p class="section-eyebrow">Hobbies</p>
+          <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:0.75rem">
+            <span class="tag">🎙️ Listening to Stories</span>
+            <span class="tag">💪 Workout</span>
+            <span class="tag">🍳 Cooking</span>
+          </div>
+        </div>
+        <div style="margin-top:2rem">
+          <p class="section-eyebrow">Languages</p>
+          <div class="lang-grid">
+            <span class="lang-pill lang-fluent">Tamil — Fluent</span>
+            <span class="lang-pill lang-fluent">English — Fluent</span>
+            <span class="lang-pill lang-inter">Kannada — Intermediate</span>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <p class="section-desc" style="max-width:none">A Bachelor's degree holder in Prosthetics and Orthotics with strong academic and clinical skills. Experienced in patient assessment, prescription, fabrication, and fitting of prosthetic and orthotic devices.</p>
+        <p class="section-desc" style="max-width:none;margin-top:1rem">A motivated and enthusiastic professional passionate about learning new things, expanding clinical knowledge, and improving the quality of life of individuals with physical impairments through effective rehabilitation and patient-centered care.</p>
+        <div class="about-info-list" style="margin-top:2rem">
+          <div class="info-row"><span class="info-row-label">Age</span><span class="info-row-val">22 Years</span></div>
+          <div class="info-row"><span class="info-row-label">D.O.B</span><span class="info-row-val">28th February 2004</span></div>
+          <div class="info-row"><span class="info-row-label">Gender</span><span class="info-row-val">Male</span></div>
+          <div class="info-row"><span class="info-row-label">Status</span><span class="info-row-val">Unmarried</span></div>
+          <div class="info-row"><span class="info-row-label">Nationality</span><span class="info-row-val">Indian</span></div>
+          <div class="info-row"><span class="info-row-label">Location</span><span class="info-row-val">Namakkal, Tamil Nadu — 637001</span></div>
+          <div class="info-row"><span class="info-row-label">Phone</span><span class="info-row-val">+91 93457 50318</span></div>
+          <div class="info-row"><span class="info-row-label">Email</span><span class="info-row-val" style="word-break:break-all">varunvasanth2804@gmail.com</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-section" id="skills">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-eyebrow">What I Bring</p>
+      <h2 class="section-title">Core Skills</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="skills-grid reveal">
+      <div class="skill-card"><div class="skill-icon">🤝</div><div class="skill-name">Teamwork</div><div class="skill-bar"><div class="skill-bar-fill" data-w="90"></div></div></div>
+      <div class="skill-card"><div class="skill-icon">⏰</div><div class="skill-name">Time Management</div><div class="skill-bar"><div class="skill-bar-fill" data-w="85"></div></div></div>
+      <div class="skill-card"><div class="skill-icon">🎤</div><div class="skill-name">Presentation Skills</div><div class="skill-bar"><div class="skill-bar-fill" data-w="80"></div></div></div>
+      <div class="skill-card"><div class="skill-icon">🏆</div><div class="skill-name">Leadership</div><div class="skill-bar"><div class="skill-bar-fill" data-w="80"></div></div></div>
+      <div class="skill-card"><div class="skill-icon">💬</div><div class="skill-name">Communication</div><div class="skill-bar"><div class="skill-bar-fill" data-w="90"></div></div></div>
+      <div class="skill-card"><div class="skill-icon">🧠</div><div class="skill-name">Critical Thinking</div><div class="skill-bar"><div class="skill-bar-fill" data-w="85"></div></div></div>
+      <div class="skill-card"><div class="skill-icon">🌐</div><div class="skill-name">Networking</div><div class="skill-bar"><div class="skill-bar-fill" data-w="75"></div></div></div>
+      <div class="skill-card"><div class="skill-icon">🩺</div><div class="skill-name">Patient Assessment</div><div class="skill-bar"><div class="skill-bar-fill" data-w="88"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-eyebrow">Clinical Practice</p>
+      <h2 class="section-title">Work Experience</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="exp-section-grid reveal">
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">Prosthetist &amp; Orthotist</div>
+            <div class="exp-company">Sree Orthotics</div>
+          </div>
+          <span class="exp-date">01 Aug 2024 – 28 Sep 2024</span>
+        </div>
+        <p style="color:var(--muted);font-size:0.9rem;margin-top:1.25rem;line-height:1.8;position:relative;z-index:1">Delivered end-to-end patient care in a clinical prosthetics and orthotics setting — from initial assessment and custom device prescription through hands-on fabrication, precise fitting, and follow-up care to ensure optimal functional outcomes.</p>
+        <div class="exp-tags">
+          <span class="tag">Patient Assessment</span>
+          <span class="tag">Prescription</span>
+          <span class="tag">Device Fabrication</span>
+          <span class="tag">Fitting &amp; Alignment</span>
+          <span class="tag">Follow-up Care</span>
+        </div>
+      </div>
+      <div class="exp-img">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiEI39n4y7EpPXguZBHXAd4R_VU1iW_AA4eg&s"
+             alt="Clinician fitting prosthetic limb"
+             onerror="this.src='https://pmrknowledgenow.org/wp-content/uploads/2021/06/lower-limb-prosthetics.jpg'"/>
+        <div class="exp-img-caption">Clinical fitting session — prosthetic and orthotic patient care</div>
+      </div>
+    </div>
+
+    <div style="margin-top:3.5rem" class="reveal">
+      <p class="section-eyebrow">Research</p>
+      <h2 class="section-title" style="font-size:1.5rem">Dissertation Projects</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem;margin-top:1.5rem">
+        <div style="background:var(--off-white);border-radius:1rem;padding:1.5rem;border-left:3px solid var(--teal-mid)">
+          <p style="font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--teal-mid);margin-bottom:0.5rem">Diploma Project</p>
+          <p style="font-weight:700;color:var(--navy);line-height:1.4">Design and Development of an Efficient Prosthetics and Orthotics Clinic Layout</p>
+        </div>
+        <div style="background:var(--off-white);border-radius:1rem;padding:1.5rem;border-left:3px solid var(--gold)">
+          <p style="font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:0.5rem">Bachelor's Project</p>
+          <p style="font-weight:700;color:var(--navy);line-height:1.4">Detachable Dennis Brown Splint</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="edu-section" id="education">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-eyebrow">Academic Journey</p>
+      <h2 class="section-title">Education</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="edu-grid reveal">
+      <div class="edu-card">
+        <div class="edu-level">Higher Secondary</div>
+        <div class="edu-degree">Class XII — Science Stream</div>
+        <div class="edu-inst">The Modern Academy, Namakkal, Tamil Nadu</div>
+        <div class="edu-inst">Affiliated: Tamil Nadu State Matriculation Board</div>
+        <div class="edu-year">2020 – 2021</div>
+        <div class="edu-pct">90.9%</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-level">Diploma</div>
+        <div class="edu-degree">Diploma in Prosthetics &amp; Orthotics</div>
+        <div class="edu-inst">Govt. Institute of Rehabilitation Medicine, Chennai</div>
+        <div class="edu-inst">Affiliated: Central Polytechnic College</div>
+        <div class="edu-year">2022 – 2024</div>
+        <div class="edu-pct">76.15%</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-level">Bachelor's Degree (Pursuing)</div>
+        <div class="edu-degree">B.Sc. in Prosthetics &amp; Orthotics</div>
+        <div class="edu-inst">Mobility India, Bangalore, Karnataka</div>
+        <div class="edu-inst">Affiliated: Rajiv Gandhi University of Health Science</div>
+        <div class="edu-year">2024 – 2026</div>
+        <div class="edu-pct">75.18% (ongoing)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-eyebrow">Credentials</p>
+      <h2 class="section-title">Professional Certifications</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="cert-grid reveal">
+      <div class="cert-card">
+        <div class="cert-icon-wrap">🏅</div>
+        <div>
+          <div class="cert-title">Certified Prosthetist &amp; Orthotist</div>
+          <div class="cert-org">Rehabilitation Council of India (RCI)</div>
+          <div class="cert-date">CRR No. B105182</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon-wrap">♿</div>
+        <div>
+          <div class="cert-title">Wheelchair Service Provision — Basic</div>
+          <div class="cert-org">International Society for Wheelchair Professionals (ISWP)</div>
+          <div class="cert-date">24 August 2024</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon-wrap">🌍</div>
+        <div>
+          <div class="cert-title">Training in Assistive Products (Online)</div>
+          <div class="cert-org">World Health Organization (WHO)</div>
+          <div class="cert-date">02 May 2024</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <img class="contact-bg" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiEI39n4y7EpPXguZBHXAd4R_VU1iW_AA4eg&s" alt="" aria-hidden="true" onerror="this.style.display='none'"/>
+  <div class="contact-overlay"></div>
+  <div class="container contact-inner">
+    <div class="reveal">
+      <p class="section-eyebrow">Reach Out</p>
+      <h2 class="section-title">Let's Connect</h2>
+      <div class="divider"></div>
+      <p class="section-desc">Looking to collaborate, hire, or learn more about my work? I'm open to clinical roles, research opportunities, and meaningful partnerships in the rehabilitation space.</p>
+    </div>
+    <div class="contact-links reveal">
+      <a href="tel:+919345750318" class="contact-link contact-link-phone">📞 +91 93457 50318</a>
+      <a href="mailto:varunvasanth2804@gmail.com" class="contact-link contact-link-email">✉️ varunvasanth2804@gmail.com</a>
+      <a href="https://www.linkedin.com/in/vasanthanguruprakasam-7042002b1" target="_blank" class="contact-link contact-link-li">🔗 LinkedIn Profile</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Vasanthan G K · Prosthetist &amp; Orthotist · Namakkal, Tamil Nadu</p>
+</footer>
+
+<script>
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      e.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+        bar.style.width = bar.dataset.w + '%';
+      });
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(r => io.observe(r));
+</script>
+</body>
+</html>
